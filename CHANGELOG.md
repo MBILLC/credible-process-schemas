@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — 2026-12-10 (SSP-LS-Traceability 1.1-alpha sync, no rule change)
+
+- `schemas/upstream/MTMD.xsd`: re-vendored from `feat/CMP` commit `52fd5f8` (upstream PR #83, planned
+  for release as 1.1-alpha; was `1a5908e`). Five documentation strings changed, including the
+  STMD copy-paste leftovers previously listed as known defects; no element, attribute, type or
+  namespace changed. STC, STMD, DTMD and SRMD are identical in v1.0 and the pull request.
+- Matrices, profiles, fixtures, templates and the worked example are unaffected.
+- `docs/06`: when a separate MTMD is useful, and where the records go in an SSP package.
+  `NOTICE.md`, `docs/01`, `docs/10`: MTMD release status.
+- To do when 1.1-alpha is tagged: re-pin `MTMD.xsd` to the tag (`NOTICE.md`, header) and re-check the
+  MTMD package path in `docs/06`.
+
 ## Unreleased — 2026-10-23 (documentation only, no rule change)
 
 - `extensions/modelica/docs/03`: a family record is generated from the Modelica source, not from

@@ -39,12 +39,31 @@ where `<id>` is the target element's `id` attribute (`07-conformance.md`).
 ## 4. If the model itself needs a record (MTMD)
 
 At CL3 and CL4, and whenever a model is new, the model's own Credible Modeling Process is recorded in
-a `ModelingTaskMetaData` per model version. Library-sourced models: state on `GeneralInformation`
+a `ModelingTaskMetaData` per model version. SSP-LS-Traceability 1.1 (draft, "Credible Modeling
+Process") names the cases where a separate record is particularly useful: modeling commissioned from
+a partner, modeling and simulation done by different units, models kept in a library for reuse, and
+models developed ahead of any one simulation task. Otherwise the modeling activities can stay in the
+STMD, as far as the level allows. Library-sourced models: state on `GeneralInformation`
 whether V&V evidence is `internal`, `copied-in`, or `externally-attested` (`model-validation.mode`);
 in the last case the engineer's signed `Approved`/`Validated` entry on the QA steps stands in for
 locally populated content.
 
-## 5. Check before you call it done
+## 5. Put the records in the package
+
+The packaging chapter of SSP-LS-Traceability (1.1 draft, upstream PR #83) fixes the file names and
+MIME types inside an SSP. All three task records share one folder:
+
+| Record | Path in the archive | MIME type |
+|---|---|---|
+| DTMD | `extra/org.ssp-standard.ssp-traceability.stmd/DecisionTask.dtmd` | `application/x-dtmd-decisiontask` |
+| STMD | `extra/org.ssp-standard.ssp-traceability.stmd/SimulationTask.stmd` | `application/x-stmd-simulationtask` |
+| MTMD | `extra/org.ssp-standard.ssp-traceability.stmd/ModelingTask.mtmd` | `application/x-mtmd-modelingtask` |
+
+The DTMD and STMD rows are unchanged from 1.0; the MTMD row is new and not final until 1.1 is
+released. Packages that use a folder per record type (`….dtmd/`, `….mtmd/`) exist; the form builder
+of credible-process-tools reads both layouts. Package placement is not checked by this layer's profiles.
+
+## 6. Check before you call it done
 
 ```
 csp check SimulationTask.stmd DecisionTask.dtmd Model.mtmd     # XSD + integrity + core + level profile
