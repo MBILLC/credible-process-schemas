@@ -11,6 +11,6 @@
     specific Credibilities" (SmartSE white paper, Figure 8).
 
     Checked for XSD defects while vendoring: none found (the top-level attribute documentation
-    strings correctly say "DTMD" throughout, unlike MTMD.xsd). No real .dtmd instance was found in
+    strings correctly say "DTMD" throughout). No real .dtmd instance was found in
     public corpora (see docs/10-corpus.md).
 -->

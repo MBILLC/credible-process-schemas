@@ -1,27 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Source: https://github.com/modelica/ssp-ls-traceability, branch feat/CMP (main does not contain
-    MTMD.xsd), tip commit 1a5908e2d7175b2637a4af1e889dabd0ec34a6ab (2026-08-04, "Merge branch
-    'feat/CMP' into Hans-Martin-Heinkel-patch-1"); retrieved 2026-08-04.
+    Source: https://github.com/modelica/ssp-ls-traceability, branch feat/CMP (pull request #83),
+    commit 52fd5f853d48609eada38424fa0873540e648dd4 (2026-12-10; MTMD.xsd itself last changed in
+    89d4f9e, 2026-12-07); retrieved 2026-12-10. No content below was changed from source.
 
-    PRE-MERGE / UNRELEASED: the branch has no release tag. The related PR #84 (commit dabd5e2,
-    2024-05-22) is an older, British-spelling "ModellingTaskMetaData" variant, stale relative to
-    feat/CMP. The schema is in use by several organizations and treated here as a de facto stable
-    draft; re-sync before relying on it, since no release tag exists to pin against. An earlier
-    commit on the same branch (46a35ea, 2024-12-10) differs only cosmetically (doc-string wording,
-    a scoping note in ImplementParameter's documentation).
+    UNRELEASED: the pull request is open and planned for release as SSP-LS-Traceability 1.1-alpha;
+    main and tag v1.0 do not contain MTMD.xsd. Re-pin to the release tag once it exists. The schema
+    is in use by several organizations and treated here as a de facto stable draft.
+
+    Compared with the previously vendored commit 1a5908e (2026-08-04) only five documentation
+    strings differ: "STMD" corrected to "MTMD" on the version/name/GUID attributes, "Specification
+    Phase" to "Design Phase" on DesignPhase, and the typo "designi". Elements, attributes, types and
+    namespace are unchanged, so every record valid against the earlier copy stays valid.
 
     Defines the ModelingTaskMetaData (MTMD) schema: the Credible Modeling Process (CMP) record,
     structurally the CSP (STMD) minus Execution/Evaluation. 5 phases / 24 steps; 22 of the 24 steps
     have an identical or task-name-substituted STMD counterpart, the other two
     (AnalyzeModelingTaskAndObjectives, DecideModelingObjectiveFulfillment) are the same concept
     under the task-type-specific name.
-
-    KNOWN DEFECTS (documentation only, reportable upstream):
-    (1) Three top-level attribute documentation strings are STMD copy-paste leftovers: "Version of
-        STMD format", "selecting individual variant STMDs", "GUID identifier of this STMD file"
-        (should say MTMD) – see the version/name/GUID attributes at the end of this file.
-    (2) The typo "designi specification" in DefineSimulationEnvironmentDesignSpecification's
-        documentation, also present verbatim in STMD.xsd.
-    Neither affects schema validity or the obligation matrices.
 -->

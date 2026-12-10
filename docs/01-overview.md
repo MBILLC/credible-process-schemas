@@ -8,7 +8,7 @@ SSP-LS-Traceability formats:
 |---|---|---|---|
 | Credible Decision Process (CDP) | DTMD `DecisionTaskMetaData` | `schemas/upstream/DTMD.xsd` | 5 / 10 |
 | Credible Simulation Process (CSP) | STMD `SimulationTaskMetaData` | `schemas/upstream/STMD.xsd` | 7 / 28 |
-| Credible Modeling Process (CMP) | MTMD `ModelingTaskMetaData` | `schemas/upstream/MTMD.xsd` (branch `feat/CMP`) | 5 / 24 |
+| Credible Modeling Process (CMP) | MTMD `ModelingTaskMetaData` | `schemas/upstream/MTMD.xsd` (planned for SSP-LS-Traceability 1.1-alpha, upstream PR #83) | 5 / 24 |
 
 Every phase and step in those schemas is optional (`minOccurs="0"`): an empty record is
 schema-valid. What this layer adds is *which* steps must be present and populated at *which*
