@@ -48,7 +48,7 @@ What a claim was checked *against*. Aggregating claims without this overclaims t
 
 | field | kind | required | meaning |
 |---|---|---|---|
-| `function` | str | yes | the name of a function directly in the package |
+| `name` | str | yes | the name of a function directly in the package |
 | `reason` | str | yes | why no claim covers it. Its source is not in the record's semanticHash: a helper whose result a claim rests on should be covered instead |
 
 ### `__CMP_Claim`

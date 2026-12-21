@@ -74,7 +74,7 @@ __CMP_Evidence(
     __CMP_Effect(id = "recurrence.first-order", covers = {"f1Pole", "f1p1z"}, provides = {"y"},
       domain = "alfa in [0,1]; Ts > 0",
       claims = {__CMP_Claim(id = "recurrence.first-order/closed-form", ...)})},
-  explained = {__CMP_Explained(function = "fInit", reason = "start values only; no result uses it")})
+  explained = {__CMP_Explained(name = "fInit", reason = "start values only; no result uses it")})
 ```
 
 1. **Complete or explained.** Every public, non-partial function directly in a package that carries
