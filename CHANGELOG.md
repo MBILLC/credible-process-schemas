@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — 2026-12-21 (Modelica extension: the mathematical-or-algorithmic role, evidence on functions)
+
+Core documents, matrices, profiles and fixtures are unchanged. In `extensions/modelica`:
+
+- `docs/01`: a third family role, `mathematical-algorithmic`, for classes that are right when they compute
+  their definition, and what each level asks of it. Verification alone reaches CL3; CL2 and higher need a
+  signed decision; CL4 needs comparison with a real product. A missing validation referent does not by
+  itself cap a family at CL1, for either role.
+- `docs/03`: the roles, and one evidence record per function package with its five rules. Functions are no
+  longer structural by keyword; partial functions are.
+- `docs/02` regenerated (annotation schema 0.3: `covers`, `explained`, `__CMP_Explained`). It also gains
+  the connector field `signals`, which the tools had and this document lacked.
+- Vocabulary: optional `family.role` on component-family records (absent means physics), rules
+  MODELICA-VOC-009a and -010a.
+- Overlay: MODELICA-OVL-DecideModelingObjectiveFulfillment-signed, for families of the new role at CL2 or
+  higher. Existing records are not affected.
+- Fixtures: one VALID and three INVALID.
+
 ## Unreleased — 2026-12-10 (SSP-LS-Traceability 1.1-alpha sync, no rule change)
 
 - `schemas/upstream/MTMD.xsd`: re-vendored from `feat/CMP` commit `52fd5f8` (upstream PR #83, planned

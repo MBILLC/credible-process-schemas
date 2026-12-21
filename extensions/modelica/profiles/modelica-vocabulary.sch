@@ -10,7 +10,7 @@
   <ns prefix="stc" uri="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon"/>
 
   <pattern id="modelica-voc-allowed-keywords">
-    <let name="allowed" value="'|record.role|family.id|library.name|library.version|credibility.assumptions-ref|evidence.schema|evidence.generator|task.source-hash|task.external-evidence|task.external-evidence-ref|'"/>
+    <let name="allowed" value="'|record.role|family.id|family.role|library.name|library.version|credibility.assumptions-ref|evidence.schema|evidence.generator|task.source-hash|task.external-evidence|task.external-evidence-ref|'"/>
     <rule context="//stc:Classification[@type='org.credible-process.modelica']/stc:ClassificationEntry" id="MODELICA-VOC-001">
       <assert test="contains($allowed, concat('|', @keyword, '|'))" id="MODELICA-VOC-001a" role="error">
         Unknown org.credible-process.modelica keyword '<value-of select="@keyword"/>'.
@@ -30,6 +30,17 @@
     <rule context="//stc:Classification[@type='org.credible-process.modelica']/stc:ClassificationEntry[@keyword='task.external-evidence']" id="MODELICA-VOC-003">
       <assert test=". = 'none' or . = 'calibration' or . = 'validation'" id="MODELICA-VOC-003a" role="error">
         task.external-evidence must be none, calibration or validation (found '<value-of select="."/>').
+      </assert>
+    </rule>
+  </pattern>
+
+  <pattern id="modelica-voc-family-role-value">
+    <rule context="//stc:Classification[@type='org.credible-process.modelica']/stc:ClassificationEntry[@keyword='family.role']" id="MODELICA-VOC-009">
+      <assert test=". = 'physics' or . = 'mathematical-algorithmic'" id="MODELICA-VOC-009a" role="error">
+        family.role must be physics or mathematical-algorithmic (found '<value-of select="."/>').
+      </assert>
+      <assert test="../stc:ClassificationEntry[@keyword='record.role'] = 'component-family'" id="MODELICA-VOC-010a" role="error">
+        family.role belongs beside record.role = component-family only.
       </assert>
     </rule>
   </pattern>
