@@ -19,8 +19,9 @@ Core documents, matrices, profiles and fixtures are unchanged. In `extensions/mo
 - Library record: optional `library.family-roles` (rules MODELICA-VOC-011a and -012a; absent means physics
   only) and MODELICA-LIB-DecideModelingObjectiveFulfillment-signed, a signed decision when the library
   is at CL2 or higher and contains a family of the new role. Physics-only libraries are not affected.
-- LEVEL-005 (`docs/01`, `docs/03`): in a family of the new role every class has a claim or a reason in the
-  family's `explained` map; a failure from CL2 on, information at CL1.
+- LEVEL-005 (`docs/01`, `docs/03`): in a family of either role with claims (`physics`,
+  `mathematical-algorithmic`) every class that can carry a claim has one, or a reason in the family's
+  `explained` map; a failure from CL2 on, information at CL1.
 - Fixtures: two VALID and six INVALID.
 
 ## Unreleased — 2026-12-10 (SSP-LS-Traceability 1.1-alpha sync, no rule change)

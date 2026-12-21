@@ -22,7 +22,7 @@ Check order for a record of a library, after the core's XSD → `stc-integrity.s
 `credible-process-core.sch` → `<record>-cl<n>.sch`: `modelica-vocabulary.sch`, then the one
 overlay the record's `record.role` selects. The tooling is `csp modelica check` in
 credible-process-tools (`credible_process.modelica`); the cross-document level rule between a task
-and the family records it uses (`docs/01`, LEVEL-001..004) is that tooling's, not Schematron's.
+and the family records it uses (`docs/01`, LEVEL-001..005) is that tooling's, not Schematron's.
 
 The core profiles, matrices and fixtures are untouched by this extension; `csp fixtures` stays
 core-only, and this extension's fixtures run through `csp modelica fixtures`.

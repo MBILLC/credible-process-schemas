@@ -33,9 +33,15 @@ Every family of a library has one role (`families.yaml`, `docs/03`):
 
 A family has one role. Classes of both kinds that were planned together are two families.
 
+**A claim or a reason, for both roles with claims.** From CL2 on, every class of a `physics` or
+`mathematical-algorithmic` family that can carry a claim has one, or is listed in `families.yaml` under
+the family's `explained`, with the reason (`docs/03`). LEVEL-005 below checks that no class is
+forgotten: a failure from CL2 on, information at CL1. Whether a reason is good enough is the signer's
+judgement.
+
 ### `physics`
 
-Nothing is added to what the core asks (`docs/02-credibility-levels.md`, the profiles): at CL1 the
+Apart from that check, nothing is added to what the core asks (`docs/02-credibility-levels.md`, the profiles): at CL1 the
 spine of the record; at CL2 the model and test-case requirements, the implemented model and test
 cases, and populated inputs and procedures; at CL3 every requirement, design and implementation step
 with rationale and signed life-cycle entries, for a level whose purpose includes validation against
@@ -63,9 +69,6 @@ a different question ("does the product compute the same?"), takes it further.
   (`modelica-cmp-overlay.sch`, MODELICA-OVL-DecideModelingObjectiveFulfillment-signed). The core asks for
   signed life-cycle entries on a modeling record from CL3 on; this role asks one level earlier.
   Without the signature the record has an open sign-off item, and `csp modelica check --strict` fails.
-- **A claim or a reason.** A class without a claim is listed in `families.yaml` under the family's
-  `explained`, with the reason (`docs/03`). LEVEL-005 below checks that no class is forgotten: a failure
-  from CL2 on, information at CL1. Whether a reason is good enough is the signer's judgement.
 - **The library record** needs the signed decision too when its own level is CL2 or higher and one of
   its families has this role (`library.family-roles` in the vocabulary;
   `modelica-library.sch`, MODELICA-LIB-DecideModelingObjectiveFulfillment-signed). A library of
@@ -115,7 +118,7 @@ The rule is cross-document, so it is the tooling's, not Schematron's (`docs/09` 
 | LEVEL-002 | every family with claims (`physics` or `mathematical-algorithmic`) whose effects a task's QOIs need is referenced from the task's `ImplementModel/Input` | FAIL |
 | LEVEL-003 | a `structural` record reached from a task (referenced, or through a family's classes) is reported whatever its level; it is excluded from LEVEL-001 and from the library record's level | INFO |
 | LEVEL-004 | the `library` record's `DerivationChain` names every family record's current GUID, and its level is the minimum over the `physics` and `mathematical-algorithmic` families | FAIL |
-| LEVEL-005 | in a `mathematical-algorithmic` family, every class that can carry a claim has one, or a reason under `explained`; `physics` families are not asked | FAIL from CL2 on, INFO at CL1 |
+| LEVEL-005 | in a `physics` or `mathematical-algorithmic` family, every class that can carry a claim has one, or a reason under `explained` | FAIL from CL2 on, INFO at CL1 |
 
 The core's `csp adequacy` (core `docs/11`) applies LEVEL-001 and LEVEL-003 to any package without
 this extension's configuration, with one difference: the external-evidence exception is accepted
