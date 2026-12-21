@@ -11,6 +11,7 @@ beside the core block `org.credible-process.core`, never instead of it.*
 | `family.role` | `physics` \| `mathematical-algorithmic` | Optional, only on `component-family`, default `physics` | What the family's classes are right against: nature, or their own definition (`docs/01`). It decides what the stated `credibility.level` means, and with `mathematical-algorithmic` a level of CL2 or higher requires a signed decision. A structural family is `record.role = structural` and has no `family.role`. |
 | `library.name` | text | Recommended | The Modelica library (top-level package) the record belongs to. |
 | `library.version` | text | Recommended | Its version, as the package's `version` annotation states it. |
+| `library.family-roles` | `physics` \| `mathematical-algorithmic` \| `physics mathematical-algorithmic` | Optional, only on `library`; absent means `physics` | The roles with claims among the families of the release. With `mathematical-algorithmic` among them, a library record at CL2 or higher requires a signed decision (`docs/01`). |
 | `credibility.assumptions-ref` | a resource id in this record | Recommended for `component-family` | The resource listing every claim's validity domain and every declared limitation: the assumptions under which the stated `credibility.level` (core block) is the level this evidence supports. See `docs/01`. |
 | `evidence.schema` | `0.1` \| `0.2` \| `0.3` | Optional | The `__CMP_*` annotation schema version the record was generated from (`docs/02`). |
 | `evidence.generator` | text | Optional | Which tool versions generated the record. |
@@ -25,4 +26,5 @@ enumerations hold (002 `record.role`, 003 `task.external-evidence`), no keyword 
 (004), no element carries two blocks of this type (005), every block carries `record.role` (006)
 and sits on a `GeneralInformation` (007), `task.external-evidence-ref` accompanies any
 external evidence (008), and `family.role` has one of its two values (009) and sits only beside
-`record.role = component-family` (010). What each role must then carry is in the role's overlay.
+`record.role = component-family` (010), and `library.family-roles` has one of its three values (011)
+and sits only beside `record.role = library` (012). What each role must then carry is in the role's overlay.

@@ -63,6 +63,13 @@ a different question ("does the product compute the same?"), takes it further.
   (`modelica-cmp-overlay.sch`, MODELICA-OVL-DecideModelingObjectiveFulfillment-signed). The core asks for
   signed life-cycle entries on a modeling record from CL3 on; this role asks one level earlier.
   Without the signature the record has an open sign-off item, and `csp modelica check --strict` fails.
+- **A claim or a reason.** A class without a claim is listed in `families.yaml` under the family's
+  `explained`, with the reason (`docs/03`). LEVEL-005 below checks that no class is forgotten: a failure
+  from CL2 on, information at CL1. Whether a reason is good enough is the signer's judgement.
+- **The library record** needs the signed decision too when its own level is CL2 or higher and one of
+  its families has this role (`library.family-roles` in the vocabulary;
+  `modelica-library.sch`, MODELICA-LIB-DecideModelingObjectiveFulfillment-signed). A library of
+  physics families alone keeps the core's rule.
 - **Calibration does not apply:** a definition has no parameter to fit. An autotuner computes
   parameters as its function; its claim is that it computes them as defined.
 - **Validation does not apply to the mathematics.** Whether a product behaves like the library is the
@@ -72,8 +79,9 @@ a different question ("does the product compute the same?"), takes it further.
   the published verification values, and the formulation's fit to nature, cited with its stated
   uncertainty.
 
-The table's content (is every class covered, is the sweep wide enough, is the referent independent)
-is judged by the person who signs; the profiles check the signature and the record's structure.
+The rest of the table's content (is the sweep wide enough, is the referent independent, is a reason
+acceptable) is judged by the person who signs; the tools check that every class has a claim or a
+reason, and the profiles check the signature and the record's structure.
 
 ## Structural records state a level of their own, and it constrains nothing
 
@@ -107,6 +115,7 @@ The rule is cross-document, so it is the tooling's, not Schematron's (`docs/09` 
 | LEVEL-002 | every family with claims (`physics` or `mathematical-algorithmic`) whose effects a task's QOIs need is referenced from the task's `ImplementModel/Input` | FAIL |
 | LEVEL-003 | a `structural` record reached from a task (referenced, or through a family's classes) is reported whatever its level; it is excluded from LEVEL-001 and from the library record's level | INFO |
 | LEVEL-004 | the `library` record's `DerivationChain` names every family record's current GUID, and its level is the minimum over the `physics` and `mathematical-algorithmic` families | FAIL |
+| LEVEL-005 | in a `mathematical-algorithmic` family, every class that can carry a claim has one, or a reason under `explained`; `physics` families are not asked | FAIL from CL2 on, INFO at CL1 |
 
 The core's `csp adequacy` (core `docs/11`) applies LEVEL-001 and LEVEL-003 to any package without
 this extension's configuration, with one difference: the external-evidence exception is accepted
@@ -117,7 +126,7 @@ an attested exception, not a declared one.
 
 The core's obligations apply unchanged: at CL1 the record needs `GeneralInformation`, the analysis
 and a populated `DecideModelingObjectiveFulfillment` (signed whenever it carries a life-cycle entry,
-and at CL2 and above for the `mathematical-algorithmic` role); at CL2 also `VerifyAnalysis`, the model and
+and at CL2 and above for the `mathematical-algorithmic` role and for a library record with such a family); at CL2 also `VerifyAnalysis`, the model and
 test-case requirements, the implemented model and test cases, `IntegrateSimulation`, with Input and
 Procedure populated on every mandatory step; at CL3 all requirement, design and implementation
 steps with rationale and signed life-cycle entries. The generator (`csp modelica emit records`)

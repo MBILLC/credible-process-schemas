@@ -10,7 +10,7 @@
   <ns prefix="stc" uri="http://ssp-standard.org/SSPTraceability1/SSPTraceabilityCommon"/>
 
   <pattern id="modelica-voc-allowed-keywords">
-    <let name="allowed" value="'|record.role|family.id|family.role|library.name|library.version|credibility.assumptions-ref|evidence.schema|evidence.generator|task.source-hash|task.external-evidence|task.external-evidence-ref|'"/>
+    <let name="allowed" value="'|record.role|family.id|family.role|library.name|library.version|library.family-roles|credibility.assumptions-ref|evidence.schema|evidence.generator|task.source-hash|task.external-evidence|task.external-evidence-ref|'"/>
     <rule context="//stc:Classification[@type='org.credible-process.modelica']/stc:ClassificationEntry" id="MODELICA-VOC-001">
       <assert test="contains($allowed, concat('|', @keyword, '|'))" id="MODELICA-VOC-001a" role="error">
         Unknown org.credible-process.modelica keyword '<value-of select="@keyword"/>'.
@@ -41,6 +41,17 @@
       </assert>
       <assert test="../stc:ClassificationEntry[@keyword='record.role'] = 'component-family'" id="MODELICA-VOC-010a" role="error">
         family.role belongs beside record.role = component-family only.
+      </assert>
+    </rule>
+  </pattern>
+
+  <pattern id="modelica-voc-library-family-roles">
+    <rule context="//stc:Classification[@type='org.credible-process.modelica']/stc:ClassificationEntry[@keyword='library.family-roles']" id="MODELICA-VOC-011">
+      <assert test=". = 'physics' or . = 'mathematical-algorithmic' or . = 'physics mathematical-algorithmic'" id="MODELICA-VOC-011a" role="error">
+        library.family-roles lists the roles with claims, in this order: physics, mathematical-algorithmic (found '<value-of select="."/>').
+      </assert>
+      <assert test="../stc:ClassificationEntry[@keyword='record.role'] = 'library'" id="MODELICA-VOC-012a" role="error">
+        library.family-roles belongs beside record.role = library only.
       </assert>
     </rule>
   </pattern>

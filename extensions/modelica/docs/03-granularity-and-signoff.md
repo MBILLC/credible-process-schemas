@@ -19,6 +19,22 @@ asks about together ("is the bearing model credible for my case").
   nominal for a structural family). A function package may be listed as one member that stands for
   its functions (below). `csp modelica families --lint` refuses a class in no family, in two, a family
   naming a class that does not exist, and a class with claims inside a structural family.
+- A `mathematical-algorithmic` family may map classes to reasons under `explained`: the classes no
+  claim covers, and why. From CL2 on every class that can carry a claim has one or stands there
+  (LEVEL-005, `docs/01`); a partial class, a class structural by its keyword and one marked
+  `__CMP_Structural` need no entry. The reasons are written into the family record's assumptions. A
+  function that a listed package leaves uncovered is explained in the package's record, not here.
+  `families --lint` refuses an entry for a class outside the family, for one that carries a record,
+  or without a reason.
+
+  ```yaml
+  signals:
+    role: mathematical-algorithmic
+    level: CL2
+    classes: [SmoothStep, SmoothThooth]
+    explained:
+      SmoothThooth: "old name of SmoothTooth, kept for existing models; it only extends it"
+  ```
 - Each family gets one MTMD (`record.role = component-family` or `structural`; a
   `mathematical-algorithmic` family's record also states `family.role`), generated from the
   library's `__CMP_*` annotations (`docs/02`), its classes' documentation and the credibility
