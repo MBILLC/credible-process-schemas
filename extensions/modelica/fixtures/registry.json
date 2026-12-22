@@ -17,11 +17,25 @@
   {
     "profile": "modelica-vocabulary.sch + role overlay",
     "record": "MTMD",
+    "level": "CL2",
+    "valid": [
+      "mtmd-modelica-family-math-cl2.xml"
+    ],
+    "invalid": [
+      "mtmd-modelica-family-math-cl2-unsigned.xml",
+      "mtmd-modelica-family-math-cl2-bad-family-role.xml"
+    ]
+  },
+  {
+    "profile": "modelica-vocabulary.sch + role overlay",
+    "record": "MTMD",
     "level": "CL1",
     "valid": [
       "mtmd-modelica-structural-cl1.xml"
     ],
     "invalid": [
+      "mtmd-modelica-structural-cl1-with-library-roles.xml",
+      "mtmd-modelica-structural-cl1-with-family-role.xml",
       "mtmd-modelica-structural-cl1-with-test-case.xml"
     ]
   },
@@ -34,6 +48,18 @@
     ],
     "invalid": [
       "mtmd-modelica-library-cl1-without-chain.xml"
+    ]
+  },
+  {
+    "profile": "modelica-vocabulary.sch + role overlay",
+    "record": "MTMD",
+    "level": "CL2",
+    "valid": [
+      "mtmd-modelica-library-math-cl2.xml"
+    ],
+    "invalid": [
+      "mtmd-modelica-library-math-cl2-unsigned.xml",
+      "mtmd-modelica-library-math-cl2-bad-family-roles.xml"
     ]
   },
   {

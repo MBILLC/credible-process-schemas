@@ -12,6 +12,9 @@
                 every level, for family records and for tasks.
   OVL-DefineTestCaseDesignSpecification: one test-case design per claim is what the evidence
                 layer IS; a family record carries it at every level.
+  OVL-DecideModelingObjectiveFulfillment-signed: a family of role mathematical-algorithmic at CL2 or
+                higher carries a signed Approved decision (docs/01); the core asks for signed
+                entries on an MTMD from CL3 on.
 -->
 <schema xmlns="http://purl.oclc.org/dsdl/schematron" xml:lang="en" queryBinding="xslt">
   <title>MODELICA-OVL: Modelica library overlay for component-family and task records</title>
@@ -45,6 +48,14 @@
     <rule context="//mtmd:ModelingTaskMetaData[mtmd:GeneralInformation/stc:Classification[@type='org.credible-process.modelica']/stc:ClassificationEntry[@keyword='record.role'] = 'component-family']//mtmd:DefineTestCaseDesignSpecification" id="MODELICA-OVL-family-DefineTestCaseDesignSpecification">
       <assert test="stc:Output[stc:Resource[not(@placeholder='true') and (@source or stc:Content)] or stc:ResourceReference]" id="MODELICA-OVL-DefineTestCaseDesignSpecification-Output-populated" role="error">
         DefineTestCaseDesignSpecification must carry a populated Output particle.
+      </assert>
+    </rule>
+  </pattern>
+
+  <pattern id="modelica-ovl-math-signed">
+    <rule context="//mtmd:ModelingTaskMetaData[mtmd:GeneralInformation/stc:Classification[@type='org.credible-process.modelica'][stc:ClassificationEntry[@keyword='record.role'] = 'component-family']/stc:ClassificationEntry[@keyword='family.role'] = 'mathematical-algorithmic'][mtmd:GeneralInformation/stc:Classification[@type='org.credible-process.core']/stc:ClassificationEntry[@keyword='credibility.level'][. = 'CL2' or . = 'CL3' or . = 'CL4']]" id="MODELICA-OVL-math">
+      <assert test=".//mtmd:DecideModelingObjectiveFulfillment/stc:LifeCycleInformation/stc:Approved[*[local-name()='Signature']]" id="MODELICA-OVL-DecideModelingObjectiveFulfillment-signed" role="error">
+        A mathematical-or-algorithmic family at CL2 or higher carries a signed Approved entry on DecideModelingObjectiveFulfillment.
       </assert>
     </rule>
   </pattern>

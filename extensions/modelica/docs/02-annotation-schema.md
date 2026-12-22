@@ -19,15 +19,16 @@ What a claim was checked *against*. Aggregating claims without this overclaims t
 
 ### `__CMP_Evidence`
 
-*any class that makes claims about its own physics (§2.1)*
+*any class that makes claims about its own physics or its own definition (§2.1): a model or block, a package on behalf of the functions directly in it, or a large standalone function*
 
 | field | kind | required | meaning |
 |---|---|---|---|
-| `schema` | one of `0.1`, `0.2` | yes | schema version this record is written against |
+| `schema` | one of `0.1`, `0.2`, `0.3` | yes | schema version this record is written against |
 | `updated` | iso8601 | yes | when the evidence was last RE-ESTABLISHED, not when the text was last touched |
-| `semanticHash` | hash | yes | §2.5 staleness key: sha256 of the class with annotations, comments and description strings stripped |
-| `effects` | list:__CMP_Effect | yes | the physical effects this class represents |
+| `semanticHash` | hash | yes | §2.5 staleness key: sha256 of the class with annotations, comments and description strings stripped; on a function package, over the package.mo and every function its effects cover |
+| `effects` | list:__CMP_Effect | yes | the physical effects this class represents, or the behaviours it computes |
 | `limitations` | strlist | no | what this class deliberately does not represent |
+| `explained` | list:__CMP_Explained | no | schema 0.3, function packages only: the functions no effect covers, each with a reason. Every public, non-partial function of the package is covered or explained, or carries its own record |
 
 ### `__CMP_Effect`
 
@@ -37,8 +38,18 @@ What a claim was checked *against*. Aggregating claims without this overclaims t
 |---|---|---|---|
 | `id` | id | yes | stable, dotted slug, e.g. 'hypoid.lengthwise-sliding' |
 | `provides` | strlist | yes | OFFERED QUANTITIES -- the key variables this effect produces. Not QOIs: nothing here is 'of interest' until a task takes an interest (§1.1) |
+| `covers` | strlist | no | schema 0.3, required in a function package's record and refused in any other: the names of the package's functions this effect's claims are about. A block that calls one of them has its own claim, on its own record |
 | `domain` | str | no | validity domain shared by this effect's claims |
 | `claims` | list:__CMP_Claim | yes | what is established about this effect |
+
+### `__CMP_Explained`
+
+*nested inside the __CMP_Evidence of a function package (schema 0.3)*
+
+| field | kind | required | meaning |
+|---|---|---|---|
+| `name` | str | yes | the name of a function directly in the package |
+| `reason` | str | yes | why no claim covers it. Its source is not in the record's semanticHash: a helper whose result a claim rests on should be covered instead |
 
 ### `__CMP_Claim`
 
@@ -60,7 +71,7 @@ What a claim was checked *against*. Aggregating claims without this overclaims t
 
 | field | kind | required | meaning |
 |---|---|---|---|
-| `schema` | one of `0.1`, `0.2` | yes |  |
+| `schema` | one of `0.1`, `0.2`, `0.3` | yes |  |
 | `claims` | strlist | yes | claim ids this check establishes. Every one must resolve |
 
 ### `__CMP_Connector`
@@ -69,18 +80,19 @@ What a claim was checked *against*. Aggregating claims without this overclaims t
 
 | field | kind | required | meaning |
 |---|---|---|---|
-| `schema` | one of `0.1`, `0.2` | yes |  |
+| `schema` | one of `0.1`, `0.2`, `0.3` | yes |  |
 | `carries` | strlist | yes | the potential (across) variables, as 'name[dims]:unit', e.g. 'r[2]:m' -- must match the connector's declarations exactly |
 | `conjugate` | strlist | yes | the flow variables, as 'name[dims]:unit', e.g. 'f[2]:N' -- one per potential, with the power-conjugate unit (m<->N, rad<->N.m) |
+| `signals` | strlist | no | variables that carry no power (a drawing pose and its partner flows), as 'name[dims]:unit'. They must match the connector's declarations, are exempt from power conjugacy, and each potential needs a partner flow of the same shape |
 | `statement` | str | yes | the claim: what a connection here transfers, and for which components that is the complete set |
 
 ### `__CMP_Structural`
 
-*a model or block that is STRUCTURE by intent, not physics -- a guard, a world, a carrier -- and therefore carries no claims. Records, enumerations, functions, packages and partial models are structural by their keyword and need no marker; the validator refuses a __CMP_Evidence record on any of them. A connector carries __CMP_Connector instead (its one claim, see there)*
+*a model or block that is STRUCTURE by intent, not physics -- a guard, a world, a carrier -- and therefore carries no claims. Records, enumerations, packages and partial classes are structural by their keyword and need no marker; the validator refuses a __CMP_Evidence record on any of them, except on a package that holds functions (its record covers them). A connector carries __CMP_Connector instead (its one claim, see there)*
 
 | field | kind | required | meaning |
 |---|---|---|---|
-| `schema` | one of `0.1`, `0.2` | yes |  |
+| `schema` | one of `0.1`, `0.2`, `0.3` | yes |  |
 | `reason` | str | yes | why this class has no physics of its own to claim, and where the physics it participates in IS claimed |
 
 ### `__CMP_Task`
@@ -89,7 +101,7 @@ What a claim was checked *against*. Aggregating claims without this overclaims t
 
 | field | kind | required | meaning |
 |---|---|---|---|
-| `schema` | one of `0.1`, `0.2` | yes |  |
+| `schema` | one of `0.1`, `0.2`, `0.3` | yes |  |
 | `contextOfUse` | str | yes | the decision this model exists to support |
 | `taskSource` | str | no | schema 0.2: repo-relative path of the task_records.py this record is a PROJECTION of. Absent = a lightweight task: gap report only, no completeness check |
 | `sourceHash` | hash | no | schema 0.2: sha256 of the canonical projection recomputed from taskSource -- stale when the QOI list or the context of use changes there, fresh when a requirement is merely reworded. Required with taskSource |

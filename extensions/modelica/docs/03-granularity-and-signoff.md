@@ -1,6 +1,7 @@
 # Granularity of a library's records, the rules of the evidence layer, and the sign-off
 
-*Decided for the RotorDynamics library 2026-09-05, generalised. Part of the Modelica extension.*
+*Decided for the RotorDynamics library 2026-09-05, generalised; the third role and evidence on
+function packages added 2026-12-21. Part of the Modelica extension.*
 
 ## One MTMD per component family, plus a thin library record
 
@@ -13,11 +14,29 @@ the single class (a shaft segment has two claims and no requirements of its own)
 asks about together ("is the bearing model credible for my case").
 
 - `families.yaml` in the library's repository partitions every class outside its example, test
-  and documentation packages into exactly one family, with a `role` (`physics` or `structural`) and,
-  for a physics family, the `level` its evidence supports (`docs/01`). `csp modelica families --lint`
-  refuses a class in no family, in two, a family naming a class that does not exist, and a class
-  with claims inside a structural family.
-- Each family gets one MTMD (`record.role = component-family` or `structural`), generated from the
+  and documentation packages into exactly one family, with a `role` (`physics`,
+  `mathematical-algorithmic` or `structural`) and the `level` its evidence supports (`docs/01`;
+  nominal for a structural family). A function package may be listed as one member that stands for
+  its functions (below). `csp modelica families --lint` refuses a class in no family, in two, a family
+  naming a class that does not exist, and a class with claims inside a structural family.
+- A family with claims (`physics` or `mathematical-algorithmic`) may map classes to reasons under `explained`: the classes no
+  claim covers, and why. From CL2 on every class that can carry a claim has one or stands there
+  (LEVEL-005, `docs/01`); a partial class, a class structural by its keyword and one marked
+  `__CMP_Structural` need no entry. The reasons are written into the family record's assumptions. A
+  function that a listed package leaves uncovered is explained in the package's record, not here.
+  `families --lint` refuses an entry for a class outside the family, for one that carries a record,
+  or without a reason.
+
+  ```yaml
+  signals:
+    role: mathematical-algorithmic
+    level: CL2
+    classes: [SmoothStep, SmoothThooth]
+    explained:
+      SmoothThooth: "old name of SmoothTooth, kept for existing models; it only extends it"
+  ```
+- Each family gets one MTMD (`record.role = component-family` or `structural`; a
+  `mathematical-algorithmic` family's record also states `family.role`), generated from the
   library's `__CMP_*` annotations (`docs/02`), its classes' documentation and the credibility
   report's sections that the family's claims cite. Sections no claim cites are assigned in
   `step-map.yaml`, or belong to the library. **The Modelica source is the authority:** a model
@@ -31,11 +50,12 @@ asks about together ("is the bearing model credible for my case").
 
 ## Rules of the evidence layer
 
-1. **Structure carries no claims.** A connector, record, enumeration, function, package or partial
-   model is structural by its keyword; a model that is structure by intent (a guard, the world) says
+1. **Structure carries no claims.** A connector, record, enumeration, package or partial class is
+   structural by its keyword; a model that is structure by intent (a guard, the world) says
    so with `__CMP_Structural(reason = ...)`. The validator refuses a `__CMP_Evidence` or
    `__CMP_Establishes` on any of them; their physics is claimed where it is used, on the concrete
-   models. A structural family's record has no test cases (`modelica-structural.sch`).
+   models. A structural family's record has no test cases (`modelica-structural.sch`). Functions are
+   different: a function computes something and can be checked, see "Evidence on function packages".
 2. **The one exception: a connector carries one claim** -- that it transfers every quantity the
    library's components need, each potential with its power-conjugate flow. Written as
    `__CMP_Connector(carries, conjugate, statement)`, it has no test model: the validator checks the
@@ -54,6 +74,50 @@ asks about together ("is the bearing model credible for my case").
    element only), the others are re-signed.
 6. **Claim ids are forever.** A renamed claim orphans its establishing test model; the validator
    fails rather than skips.
+
+## Evidence on function packages
+
+Property formulations (the Modelica Standard Library's IF97 water and steam), recurrence formulas,
+edge detection and gates are written as functions. One record per function is too fine, and no
+record at all leaves the mathematics unclaimed. So the record sits on the **package** that holds the
+functions: a `__CMP_Evidence` in the `package.mo`'s annotation (schema 0.3), whose effects name the
+functions they cover.
+
+```modelica
+__CMP_Evidence(
+  schema = "0.3", updated = "2026-12-21T00:00:00Z", semanticHash = "...",
+  effects = {
+    __CMP_Effect(id = "recurrence.first-order", covers = {"f1Pole", "f1p1z"}, provides = {"y"},
+      domain = "alfa in [0,1]; Ts > 0",
+      claims = {__CMP_Claim(id = "recurrence.first-order/closed-form", ...)})},
+  explained = {__CMP_Explained(name = "fInit", reason = "start values only; no result uses it")})
+```
+
+1. **Complete or explained.** Every public, non-partial function directly in a package that carries
+   such a record is named in an effect's `covers`, or listed in `explained` with a reason, or carries
+   a record of its own. (`FUNCTION_NOT_COVERED`, `FUNCTION_COVERED_AND_EXPLAINED`; a name that is no function of
+   the package is `UNKNOWN_FUNCTION`; an effect that covers nothing is `EFFECT_WITHOUT_COVERS`.)
+2. **One place only.** A function is covered by its package's record or by its own, never both
+   (`FUNCTION_IN_TWO_RECORDS`). Its own record is the exception, for a large standalone function.
+3. **Changes are noticed.** The record's `semanticHash` covers the `package.mo` and the source of every
+   covered function, so an edit to one of them makes the record stale. A function listed in
+   `explained` is not in the hash: a helper whose result a claim rests on should be covered.
+4. **Function and block are separate claims.** The function's claim covers the mathematics. A block
+   that calls it needs only a short test that it passes its inputs on correctly; its claim has its
+   own id and its own effect. `covers` names functions of the package only, and is refused in any
+   other record (`COVERS_OUTSIDE_FUNCTION_PACKAGE`), so a block's record cannot claim the function's
+   mathematics, and the function's record cannot claim the block.
+5. **Partial functions stay structural.** They are interfaces: no record, and not in `covers`
+   (`PARTIAL_FUNCTION_COVERED`).
+
+A sub-package is a package of its own, with its own record. The mechanism is the same for a
+`physics` and a `mathematical-algorithmic` family. A test model establishes the claims as for any
+other class.
+
+In `families.yaml` the package is one member and stands for all its functions; every class still sits
+in exactly one family. A function that carries its own record is listed by itself, and a partial
+function may be (in a structural family); any other function listed beside its package is a finding
+(`TWO_FAMILIES`).
 
 ## The sign-off
 
