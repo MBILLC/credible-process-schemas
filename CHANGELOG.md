@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-12-22 (Modelica extension: replaced claims)
+
+- `docs/02` regenerated: `supersedes` on `__CMP_Claim`, and an id is issued once and never reused.
+- `docs/03` rule 6: a claim may replace another with a link to the id it replaces; the old id is retired
+  and listed in the library record (`retired-claim-ids`). Replaces "claim ids are forever".
+
 ## Unreleased — 2026-12-21 (Modelica extension: the mathematical-or-algorithmic role, evidence on functions)
 
 Core documents, matrices, profiles and fixtures are unchanged. In `extensions/modelica`:
