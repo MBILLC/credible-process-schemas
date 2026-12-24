@@ -57,13 +57,14 @@ What a claim was checked *against*. Aggregating claims without this overclaims t
 
 | field | kind | required | meaning |
 |---|---|---|---|
-| `id` | claim-id | yes | '<effect-id>/<slug>'. IDS ARE FOREVER -- renaming one orphans its evidence, so the validator fails on an unknown id rather than skipping it (§5) |
+| `id` | claim-id | yes | '<effect-id>/<slug>'. An id is issued once and never reused: a claim that replaces another takes a new id and names the old one in supersedes, and the old id is retired. The validator fails on an establishing test naming an unknown id rather than skipping it (§5) |
 | `referent` | one of `closed-form`, `conservation`, `cross-model`, `published-analytical`, `published-experiment`, `measured` | yes | what the claim was checked AGAINST (§1.2) |
 | `statement` | str | yes | what is claimed, in one sentence |
 | `tolerance` | str | yes | the bound the claim was ACCEPTED AT. This, not the measured value, is what belongs in a record: a tolerance is a static property of the check and is verifiable from the source, whereas a measured number is regenerated on every run |
 | `measured` | str | no | DELIBERATELY UNUSED for live results. A measured value frozen in an annotation is the drift this project already fixed once, when nine .mo files carried stale numbers and one had silently diverged. semanticHash does not protect it, because re-running the report changes the number without changing the class. Use it only for a value that is itself static, such as a figure quoted from a source |
 | `domain` | str | no | conditions THIS claim holds under; overrides the effect's domain. One of the two must be present |
 | `evidence` | str | yes | where to look: test model, report section, source |
+| `supersedes` | claimlist | no | the ids of the claims this one replaces (merged into it, or replaced by new evidence), any schema version. Each must have been issued (a claim in the library's committed records, or retired there) and must not be a claim any more: an id is never reused. The library record keeps every retired id (retired-claim-ids) |
 
 ### `__CMP_Establishes`
 

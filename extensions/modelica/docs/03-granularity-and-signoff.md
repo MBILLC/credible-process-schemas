@@ -72,8 +72,14 @@ asks about together ("is the bearing model credible for my case").
    `STC-INT-101`); the previous file is archived verbatim and stays verifiable; signed steps whose
    content did not change are carried forward byte for byte (an XAdES signature covers its step
    element only), the others are re-signed.
-6. **Claim ids are forever.** A renamed claim orphans its establishing test model; the validator
-   fails rather than skips.
+6. **A claim id is issued once and never reused.** A claim may replace another (merged evidence,
+   or new evidence superseding a check): the new claim takes a new id and names the old one in
+   `supersedes` (`docs/02`), and its establishing tests name the new id. The old id is retired: the
+   library record lists every retired id (`retired-claim-ids`), carried forward from one generation
+   to the next. The validator fails on a claim whose id is retired or still named in a
+   `supersedes`, on a `supersedes` naming an id the library never issued, and on an establishing
+   test naming an unknown id. A retired id that a signed step cites makes that record a candidate
+   for re-issue.
 
 ## Evidence on function packages
 
